@@ -1,0 +1,369 @@
+/* ========================================================
+   LUXURY COLLECTION CARD — HAUTE PARFUMERIE INTERACTIVE
+   ======================================================== */
+
+.luxury-col-card-wrapper {
+  position: relative;
+  display: flex;
+  perspective: 1200px;
+  height: 100%;
+}
+
+.luxury-col-card {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #18120D 0%, #100C09 100%);
+  border: 1px solid rgba(232, 184, 109, 0.22);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 
+    0 16px 36px -10px rgba(0, 0, 0, 0.65),
+    0 0 0 1px rgba(255, 255, 255, 0.03);
+  transform-style: preserve-3d;
+  transition: border-color 0.4s ease, box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.luxury-col-card--hovered {
+  border-color: rgba(232, 184, 109, 0.75);
+  box-shadow: 
+    0 28px 60px -15px rgba(0, 0, 0, 0.85),
+    0 0 35px rgba(232, 184, 109, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+/* ── Dynamic Specular Glare & Ambient Glow ─────────────── */
+.luxury-col-card__glare {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 5;
+  transition: background 0.1s ease;
+  border-radius: 22px;
+}
+
+.luxury-col-card__glow {
+  position: absolute;
+  top: -80px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 250px;
+  height: 250px;
+  background: radial-gradient(circle, rgba(232, 184, 109, 0.2) 0%, transparent 70%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  z-index: 0;
+}
+
+.luxury-col-card:hover .luxury-col-card__glow {
+  opacity: 1;
+}
+
+/* ── Studio Visual Canvas ──────────────────────────────── */
+.luxury-col-card__visual {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 11;
+  background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #F8F3EA 60%, #EFE5D5 100%);
+  border-bottom: 1px solid rgba(232, 184, 109, 0.22);
+  overflow: hidden;
+}
+
+.luxury-col-card__image-canvas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.2rem;
+}
+
+.luxury-col-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  filter: drop-shadow(0 10px 22px rgba(60, 40, 20, 0.18));
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 0.4s ease;
+  z-index: 2;
+}
+
+.luxury-col-card:hover .luxury-col-card__img {
+  transform: scale(1.1) translateY(-6px);
+  filter: drop-shadow(0 18px 32px rgba(60, 40, 20, 0.28));
+}
+
+.luxury-col-card__ambient-radial {
+  position: absolute;
+  top: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 75%;
+  height: 60%;
+  background: radial-gradient(ellipse at center, rgba(232, 184, 109, 0.25) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.luxury-col-card__podium-shadow {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 65%;
+  height: 16px;
+  background: radial-gradient(ellipse at center, rgba(70, 48, 26, 0.35) 0%, rgba(70, 48, 26, 0.08) 55%, transparent 75%);
+  border-radius: 50%;
+  pointer-events: none;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+  z-index: 1;
+}
+
+.luxury-col-card:hover .luxury-col-card__podium-shadow {
+  transform: translateX(-50%) scale(1.2);
+  opacity: 0.9;
+}
+
+/* ── Badges ────────────────────────────────────────────── */
+.luxury-col-card__badges {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.luxury-col-card__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.35rem 0.75rem;
+  border-radius: 50px;
+  background: rgba(18, 14, 11, 0.9);
+  color: #FCE8BD;
+  border: 1px solid rgba(232, 184, 109, 0.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+}
+
+.luxury-sparkle-icon {
+  color: #E8B86D;
+}
+
+.luxury-col-card__top-right-badge {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.luxury-col-card__badge-pill {
+  font-size: 0.66rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.3rem 0.65rem;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #E8B86D 0%, #C5933A 100%);
+  color: #0E0A07;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* WhatsApp Floating Button */
+.luxury-col-card__wa-pill {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 50px;
+  background: rgba(18, 140, 68, 0.92);
+  color: #FFFFFF;
+  border: 1px solid rgba(37, 211, 102, 0.6);
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 4;
+}
+
+.luxury-col-card:hover .luxury-col-card__wa-pill {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.luxury-col-card__wa-pill:hover {
+  background: #25D366;
+  color: #0E0A07;
+  transform: scale(1.06);
+  box-shadow: 0 6px 18px rgba(37, 211, 102, 0.4);
+}
+
+/* ── Content & Body ────────────────────────────────────── */
+.luxury-col-card__content {
+  padding: 1.35rem 1.4rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.5rem;
+  background: linear-gradient(180deg, #18120D 0%, #100C09 100%);
+}
+
+.luxury-col-card__header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.luxury-col-card__subtitle {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #E8B86D;
+}
+
+.luxury-col-card__title {
+  font-family: var(--font-display), 'Playfair Display', Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #FAF5EE;
+  margin: 0;
+}
+
+.luxury-col-card__title a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.luxury-col-card__title a:hover {
+  color: #E8B86D;
+}
+
+/* Notes Pill */
+.luxury-col-card__notes {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.76rem;
+  color: #C2AB96;
+  background: rgba(232, 184, 109, 0.08);
+  border: 1px dashed rgba(232, 184, 109, 0.28);
+  padding: 0.35rem 0.65rem;
+  border-radius: 8px;
+  margin: 0.2rem 0 0.4rem;
+}
+
+.luxury-col-card__notes-icon {
+  color: #E8B86D;
+  flex-shrink: 0;
+}
+
+.luxury-col-card__desc {
+  font-size: 0.88rem;
+  color: #A89484;
+  line-height: 1.55;
+  margin: 0;
+  flex: 1;
+}
+
+/* ── Card Footer Action Bar ────────────────────────────── */
+.luxury-col-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.9rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.luxury-col-card__count {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.76rem;
+  color: #8C7A6B;
+}
+
+.luxury-col-card__count-icon {
+  color: #E8B86D;
+}
+
+.luxury-col-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #FAF5EE;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.luxury-col-card__cta-circle {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(232, 184, 109, 0.15);
+  border: 1px solid rgba(232, 184, 109, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #E8B86D;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.luxury-col-card:hover .luxury-col-card__cta {
+  color: #E8B86D;
+}
+
+.luxury-col-card:hover .luxury-col-card__cta-circle {
+  background: linear-gradient(135deg, #E8B86D 0%, #C5933A 100%);
+  color: #0E0A07;
+  transform: translateX(4px);
+  box-shadow: 0 4px 14px rgba(232, 184, 109, 0.4);
+}
+
+/* ── Mobile Optimization ───────────────────────────────── */
+@media (max-width: 768px) {
+  .luxury-col-card {
+    border-radius: 18px;
+  }
+  .luxury-col-card__content {
+    padding: 1.1rem;
+  }
+  .luxury-col-card__title {
+    font-size: 1.12rem;
+  }
+  .luxury-col-card__desc {
+    font-size: 0.84rem;
+  }
+  .luxury-col-card__wa-pill {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

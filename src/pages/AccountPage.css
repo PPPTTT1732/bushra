@@ -1,0 +1,764 @@
+/* ========================================================
+   ACCOUNT PAGE & LUXURY AUTHENTICATION — BUSHRA MACHALLAH
+   ======================================================== */
+
+.account-page {
+  min-height: 100vh;
+  padding-top: calc(115px + 1.25rem);
+  padding-bottom: 2.5rem;
+  background: radial-gradient(circle at 50% 0%, rgba(232, 184, 109, 0.08) 0%, rgba(10, 7, 5, 1) 70%),
+              #0A0705;
+  position: relative;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.account-page__bg-glow {
+  position: absolute;
+  top: -150px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 600px;
+  height: 450px;
+  background: radial-gradient(ellipse at center, rgba(232, 184, 109, 0.12) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.account-page__container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  box-sizing: border-box;
+}
+
+/* ── Auth Card ─────────────────────────────────────────── */
+.auth-card {
+  width: 100%;
+  box-sizing: border-box;
+  background: linear-gradient(165deg, rgba(26, 19, 14, 0.94) 0%, rgba(14, 10, 7, 0.98) 100%);
+  border: 1px solid rgba(232, 184, 109, 0.26);
+  border-radius: 20px;
+  padding: 2.2rem 1.6rem;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65),
+              inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  position: relative;
+}
+
+.auth-card__header {
+  text-align: center;
+  margin-bottom: 1.6rem;
+}
+
+.auth-card__logo-wrap {
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(232, 184, 109, 0.2) 0%, rgba(19, 14, 10, 0.8) 100%);
+  border: 1px solid rgba(232, 184, 109, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 25px rgba(232, 184, 109, 0.2);
+}
+
+.auth-card__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #E8B86D;
+  background: rgba(232, 184, 109, 0.1);
+  padding: 0.25rem 0.75rem;
+  border-radius: 50px;
+  border: 1px solid rgba(232, 184, 109, 0.3);
+  margin-bottom: 0.6rem;
+}
+
+.auth-card__title {
+  font-family: var(--font-display), 'Playfair Display', Georgia, serif;
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: #FAF5EE;
+  margin: 0 0 0.4rem 0;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.auth-card__subtitle {
+  font-size: 0.84rem;
+  color: #B5A290;
+  margin: 0;
+  line-height: 1.45;
+}
+
+/* ── Form Inputs ───────────────────────────────────────── */
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.auth-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.auth-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #EDE3D4;
+  letter-spacing: 0.02em;
+}
+
+.auth-label-hint {
+  font-size: 0.74rem;
+  font-weight: 400;
+  color: #E8B86D;
+}
+
+.auth-input-phone-wrap {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  box-sizing: border-box;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(232, 184, 109, 0.25);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.25s ease;
+}
+
+.auth-input-phone-wrap:focus-within {
+  border-color: #E8B86D;
+  box-shadow: 0 0 0 3px rgba(232, 184, 109, 0.15);
+}
+
+.auth-input-simple {
+  width: 100%;
+  box-sizing: border-box;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(232, 184, 109, 0.25);
+  border-radius: 12px;
+  padding: 0.8rem 1rem;
+  color: #FAF5EE;
+  font-size: 0.95rem;
+  font-family: inherit;
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+.auth-input-simple:focus {
+  border-color: #E8B86D;
+  background: rgba(232, 184, 109, 0.05);
+  box-shadow: 0 0 0 3px rgba(232, 184, 109, 0.15);
+}
+
+.auth-input-simple::placeholder {
+  color: rgba(181, 162, 144, 0.5);
+}
+
+.auth-phone-prefix {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.75rem 0.85rem;
+  background: rgba(232, 184, 109, 0.08);
+  border-right: 1px solid rgba(232, 184, 109, 0.2);
+  color: #E8B86D;
+  font-size: 0.85rem;
+  font-weight: 700;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.auth-input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 0.75rem 0.85rem;
+  color: #FAF5EE;
+  font-size: 0.95rem;
+  font-family: inherit;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.auth-input::placeholder {
+  color: rgba(181, 162, 144, 0.5);
+}
+
+/* ── 4-Digit PIN Boxes ─────────────────────────────────── */
+.auth-pin-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.auth-pin-boxes {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.auth-pin-box {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  height: 52px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1.5px solid rgba(232, 184, 109, 0.25);
+  color: #FAF5EE;
+  font-size: 1.35rem;
+  font-weight: 700;
+  text-align: center;
+  outline: none;
+  box-sizing: border-box;
+  font-family: monospace, sans-serif;
+  transition: all 0.2s ease;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+.auth-pin-box:focus {
+  border-color: #E8B86D;
+  background: rgba(232, 184, 109, 0.06);
+  box-shadow: 0 0 0 3px rgba(232, 184, 109, 0.18), inset 0 2px 4px rgba(0, 0, 0, 0.4);
+  transform: translateY(-2px);
+}
+
+.auth-pin-box--filled {
+  border-color: rgba(232, 184, 109, 0.6);
+  color: #E8B86D;
+}
+
+.auth-pin-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.76rem;
+  color: #A89484;
+}
+
+.auth-pin-toggle {
+  background: none;
+  border: none;
+  color: #B5A290;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.76rem;
+  cursor: pointer;
+  padding: 0.2rem 0;
+  transition: color 0.2s;
+}
+
+.auth-pin-toggle:hover {
+  color: #FAF5EE;
+}
+
+/* ── Error Banner & Switch Prompt ──────────────────────── */
+.auth-error {
+  padding: 0.8rem 1rem;
+  border-radius: 10px;
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #FCA5A5;
+  font-size: 0.82rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.auth-switch-prompt-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  background: rgba(232, 184, 109, 0.1);
+  border: 1px dashed rgba(232, 184, 109, 0.4);
+  color: #E8B86D;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.auth-switch-prompt-btn:hover {
+  background: rgba(232, 184, 109, 0.18);
+  border-color: #E8B86D;
+  color: #FAF5EE;
+  transform: translateY(-1px);
+}
+
+/* ── Toggle Mode Link ──────────────────────────────────── */
+.auth-toggle-mode {
+  text-align: center;
+  margin-top: 0.5rem;
+  font-size: 0.84rem;
+  color: #B5A290;
+}
+
+.auth-toggle-link {
+  background: none;
+  border: none;
+  color: #E8B86D;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-family: inherit;
+  font-size: inherit;
+  padding: 0;
+  margin-left: 0.25rem;
+  transition: color 0.2s ease;
+}
+
+.auth-toggle-link:hover {
+  color: #FFFFFF;
+}
+
+/* ── Submit Button ─────────────────────────────────────── */
+.auth-submit-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  width: 100%;
+  padding: 1rem 1.5rem;
+  border-radius: 14px;
+  border: none;
+  background: linear-gradient(135deg, #E8B86D 0%, #C9954A 100%);
+  color: #120D09;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(232, 184, 109, 0.3);
+  transition: all 0.25s ease;
+  margin-top: 0.5rem;
+}
+
+.auth-submit-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(232, 184, 109, 0.45);
+  background: linear-gradient(135deg, #F0C482 0%, #D4A35B 100%);
+}
+
+.auth-submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.auth-submit-spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(18, 13, 9, 0.3);
+  border-top-color: #120D09;
+  border-radius: 50%;
+  animation: authSpin 0.7s linear infinite;
+}
+
+@keyframes authSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Logged In Dashboard View ──────────────────────────── */
+.account-dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+}
+
+.account-profile-card {
+  background: linear-gradient(165deg, rgba(26, 19, 14, 0.94) 0%, rgba(14, 10, 7, 0.98) 100%);
+  border: 1px solid rgba(232, 184, 109, 0.28);
+  border-radius: 24px;
+  padding: 2.2rem;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.account-profile-left {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.account-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(232, 184, 109, 0.25) 0%, rgba(201, 149, 74, 0.12) 100%);
+  border: 1.5px solid rgba(232, 184, 109, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #E8B86D;
+  box-shadow: 0 0 20px rgba(232, 184, 109, 0.2);
+}
+
+.account-profile-name {
+  font-family: var(--font-display), 'Playfair Display', Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #FAF5EE;
+  margin: 0 0 0.35rem 0;
+}
+
+.account-profile-phone {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.84rem;
+  color: #B5A290;
+  margin: 0 0 0.5rem 0;
+}
+
+.account-role-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.25rem 0.7rem;
+  border-radius: 50px;
+}
+
+.account-role-badge--client {
+  color: #E8B86D;
+  background: rgba(232, 184, 109, 0.12);
+  border: 1px solid rgba(232, 184, 109, 0.35);
+}
+
+.account-role-badge--admin {
+  color: #38BDF8;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+
+.account-logout-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.15rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  color: #F87171;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.account-logout-btn:hover {
+  background: rgba(239, 68, 68, 0.15);
+  border-color: #EF4444;
+  color: #FFFFFF;
+}
+
+/* ── Admin Big CTA Banner ──────────────────────────────── */
+.account-admin-banner {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.85) 0%, rgba(15, 23, 42, 0.95) 100%);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-radius: 18px;
+  padding: 1.75rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+
+.account-admin-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.85rem 1.5rem;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #38BDF8 0%, #0284C7 100%);
+  color: #0F172A;
+  font-weight: 700;
+  font-size: 0.92rem;
+  text-decoration: none;
+  box-shadow: 0 6px 20px rgba(56, 189, 248, 0.35);
+  transition: all 0.2s ease;
+}
+
+.account-admin-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(56, 189, 248, 0.5);
+}
+
+/* ── Orders Section ────────────────────────────────────── */
+.account-section-title {
+  font-family: var(--font-display), 'Playfair Display', Georgia, serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #FAF5EE;
+  margin: 0 0 1rem 0;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.account-orders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.account-order-item {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(232, 184, 109, 0.2);
+  border-radius: 14px;
+  padding: 1.25rem 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  transition: all 0.2s ease;
+}
+
+.account-order-item:hover {
+  background: rgba(232, 184, 109, 0.04);
+  border-color: rgba(232, 184, 109, 0.4);
+}
+
+.account-order-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.account-order-num {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #FAF5EE;
+  letter-spacing: 0.02em;
+}
+
+.account-order-date {
+  font-size: 0.78rem;
+  color: #A89484;
+}
+
+.account-order-items-preview {
+  font-size: 0.8rem;
+  color: #C2AB96;
+  max-width: 320px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.account-order-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.account-order-price {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #E8B86D;
+}
+
+.account-order-track-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 8px;
+  background: rgba(232, 184, 109, 0.12);
+  border: 1px solid rgba(232, 184, 109, 0.3);
+  color: #E8B86D;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.account-order-track-btn:hover {
+  background: #E8B86D;
+  color: #120D09;
+}
+
+.account-empty-orders {
+  text-align: center;
+  padding: 2.2rem 1.5rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px dashed rgba(232, 184, 109, 0.2);
+  border-radius: 14px;
+  color: #A89484;
+  font-size: 0.88rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+/* ── Quick Links Grid ──────────────────────────────────── */
+.account-links-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+}
+
+.account-nav-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(232, 184, 109, 0.18);
+  border-radius: 16px;
+  padding: 1.25rem 1.15rem;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+  transition: all 0.25s ease;
+}
+
+.account-nav-card:hover {
+  background: rgba(232, 184, 109, 0.07);
+  border-color: rgba(232, 184, 109, 0.45);
+  transform: translateY(-2px);
+}
+
+.account-nav-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(232, 184, 109, 0.12);
+  border: 1px solid rgba(232, 184, 109, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #E8B86D;
+  flex-shrink: 0;
+}
+
+.account-nav-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #FAF5EE;
+  margin-bottom: 0.15rem;
+}
+
+.account-nav-sub {
+  font-size: 0.74rem;
+  color: #A89484;
+}
+
+/* ── Responsive Mobile ─────────────────────────────────── */
+@media (max-width: 640px) {
+  .account-page {
+    padding-top: 85px;
+    padding-bottom: 2rem;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+  .account-page__container {
+    padding: 0 0.5rem;
+    max-width: 100%;
+  }
+  .auth-card {
+    padding: 1.5rem 1.1rem;
+    border-radius: 18px;
+  }
+  .auth-card__logo-wrap {
+    width: 58px;
+    height: 58px;
+    margin-bottom: 0.75rem;
+  }
+  .auth-card__title {
+    font-size: 1.4rem;
+  }
+  .auth-card__subtitle {
+    font-size: 0.8rem;
+  }
+  .auth-pin-boxes {
+    gap: 0.4rem;
+  }
+  .auth-pin-box {
+    height: 48px;
+    font-size: 1.25rem;
+    border-radius: 8px;
+  }
+  .account-profile-card {
+    padding: 1.25rem 1rem;
+  }
+  .account-profile-left {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+  .account-links-grid {
+    grid-template-columns: 1fr;
+  }
+  .account-order-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .account-order-right {
+    width: 100%;
+    justify-content: space-between;
+    padding-top: 0.6rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+  }
+}
+
+@media (max-width: 380px) {
+  .auth-card {
+    padding: 1.25rem 0.85rem;
+  }
+  .auth-phone-prefix {
+    padding: 0.65rem 0.55rem;
+    font-size: 0.8rem;
+  }
+  .auth-input {
+    padding: 0.65rem 0.6rem;
+    font-size: 0.88rem;
+  }
+  .auth-pin-box {
+    height: 44px;
+    font-size: 1.15rem;
+  }
+}
